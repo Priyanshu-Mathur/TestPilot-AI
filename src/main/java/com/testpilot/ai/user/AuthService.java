@@ -2,6 +2,7 @@ package com.testpilot.ai.user;
 
 import com.testpilot.ai.exception.DuplicateEmailException;
 import com.testpilot.ai.exception.InvalidCredentialsException;
+import com.testpilot.ai.security.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -10,10 +11,12 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
-    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder){
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService){
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     public User register(RegisterRequest registerRequest){
@@ -32,6 +35,7 @@ public class AuthService {
         if (!passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())){
             throw new InvalidCredentialsException("Invalid email or password");
         }
-        return new LoginResponse("Login Succesfully");
+        String token = jwtService.generateToken(user.getEmail());
+        return new LoginResponse("Login Succesfully",token);
     }
 }
