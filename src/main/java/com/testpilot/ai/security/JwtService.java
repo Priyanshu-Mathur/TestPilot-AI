@@ -27,7 +27,7 @@ public class JwtService {
                 .compact();
     }
 
-    public String exreactEmail(String token){
+    public String extractEmail(String token){
         return Jwts.parser()
                 .verifyWith(getSigningKey())
                 .build()
