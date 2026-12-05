@@ -2,8 +2,6 @@ package com.testpilot.ai.user;
 
 import jakarta.persistence.*;
 
-import javax.annotation.processing.Generated;
-
 @Entity
 public class User {
 
