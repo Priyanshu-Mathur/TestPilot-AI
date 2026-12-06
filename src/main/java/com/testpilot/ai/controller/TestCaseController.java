@@ -1,0 +1,29 @@
+package com.testpilot.ai.controller;
+
+import com.testpilot.ai.dto.TestCaseRequest;
+import com.testpilot.ai.dto.TestCaseResponse;
+import com.testpilot.ai.service.TestCaseService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api")
+public class TestCaseController {
+
+    private final TestCaseService testCaseService;
+
+    public TestCaseController(TestCaseService testCaseService){
+        this.testCaseService = testCaseService;
+    }
+
+    @PostMapping("/requirements/{requirementId}/test-cases")
+    public ResponseEntity<TestCaseResponse> createTestCase(@PathVariable Long requirementId,
+                                                           @Valid @RequestBody TestCaseRequest request,
+                                                           @AuthenticationPrincipal String email){
+        TestCaseResponse response = testCaseService.createTestCase(requirementId, request, email);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+}
