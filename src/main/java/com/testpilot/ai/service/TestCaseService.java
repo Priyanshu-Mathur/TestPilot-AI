@@ -49,12 +49,7 @@ public class TestCaseService {
                 .findByIdAndUserId(requirementId, user.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Requirement not found"));
         List<TestCase> testCases = testCaseRepository
-                .findByRequirement_IdAndRequirement_User_Id(
-                        requirement.getId(),
-                        user.getId()
-                );
-        return testCases.stream()
-                .map(testCaseMapper::toResponse)
-                .toList();
+                .findByRequirement_IdAndRequirement_User_Id(requirement.getId(), user.getId());
+        return testCases.stream().map(testCaseMapper::toResponse).toList();
     }
 }

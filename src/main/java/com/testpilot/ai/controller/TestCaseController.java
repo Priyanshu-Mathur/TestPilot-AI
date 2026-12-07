@@ -9,6 +9,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api")
 public class TestCaseController {
@@ -25,5 +27,14 @@ public class TestCaseController {
                                                            @AuthenticationPrincipal String email){
         TestCaseResponse response = testCaseService.createTestCase(requirementId, request, email);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping("/requirements/{requirementId}/test-cases")
+    public ResponseEntity<List<TestCaseResponse>> getTestCases(
+            @PathVariable Long requirementId,
+            @AuthenticationPrincipal String email
+    ) {
+        List<TestCaseResponse> response = testCaseService.getTestCases(requirementId, email);
+        return ResponseEntity.ok(response);
     }
 }
