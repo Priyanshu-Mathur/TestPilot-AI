@@ -52,4 +52,29 @@ public class TestCaseService {
                 .findByRequirement_IdAndRequirement_User_Id(requirement.getId(), user.getId());
         return testCases.stream().map(testCaseMapper::toResponse).toList();
     }
+
+    public TestCaseResponse getSingleTestCase(Long requirementId, Long testCaseId, String email){
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        TestCase testCase = testCaseRepository.findByIdAndRequirement_IdAndRequirement_User_Id(
+                testCaseId,requirementId, user.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Test case not found"));
+        return testCaseMapper.toResponse(testCase);
+    }
+
+    public TestCaseResponse updateTestCase(Long requirementId, Long testCaseId, TestCaseRequest request, String email)
+    {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        TestCase testCase = testCaseRepository
+                .findByIdAndRequirement_IdAndRequirement_User_Id(
+                        testCaseId,
+                        requirementId,
+                        user.getId()
+                ).orElseThrow(() -> new ResourceNotFoundException("Test case not found"));
+        testCaseMapper.updateTestCaseFromRequest(request, testCase);
+        TestCase updatedTestCase = testCaseRepository.save(testCase);
+        return testCaseMapper.toResponse(updatedTestCase);
+    }
+
 }

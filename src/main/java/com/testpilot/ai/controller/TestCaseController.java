@@ -37,4 +37,24 @@ public class TestCaseController {
         List<TestCaseResponse> response = testCaseService.getTestCases(requirementId, email);
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/requirements/{requirementId}/test-cases/{testCaseId}")
+    public ResponseEntity<TestCaseResponse> getSingleTestCase(
+                                                         @PathVariable Long requirementId,
+                                                         @PathVariable Long testCaseId,
+                                                         @AuthenticationPrincipal String email)
+    {
+        TestCaseResponse response = testCaseService.getSingleTestCase(requirementId,testCaseId,email);
+        return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/requirements/{requirementId}/test-cases/{testCaseId}")
+    public ResponseEntity<TestCaseResponse> updateTestCase(
+            @PathVariable Long requirementId,
+            @PathVariable Long testCaseId,
+            @Valid @RequestBody TestCaseRequest request,
+            @AuthenticationPrincipal String email) {
+        TestCaseResponse response = testCaseService.updateTestCase(requirementId, testCaseId, request, email);
+        return ResponseEntity.ok(response);
+    }
 }
