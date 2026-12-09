@@ -77,4 +77,14 @@ public class TestCaseService {
         return testCaseMapper.toResponse(updatedTestCase);
     }
 
+    public void deleteTestCase(Long requirementId, Long testCaseId, String email){
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        TestCase testCase = testCaseRepository.findByIdAndRequirement_IdAndRequirement_User_Id(
+                testCaseId,requirementId,user.getId()
+        ).orElseThrow(() -> new ResourceNotFoundException("Test case not found"));
+
+        testCaseRepository.delete(testCase);
+    }
+
 }

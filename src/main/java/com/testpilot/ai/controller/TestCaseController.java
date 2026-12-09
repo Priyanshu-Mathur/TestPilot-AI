@@ -49,12 +49,21 @@ public class TestCaseController {
     }
 
     @PutMapping("/requirements/{requirementId}/test-cases/{testCaseId}")
-    public ResponseEntity<TestCaseResponse> updateTestCase(
-            @PathVariable Long requirementId,
-            @PathVariable Long testCaseId,
-            @Valid @RequestBody TestCaseRequest request,
-            @AuthenticationPrincipal String email) {
+    public ResponseEntity<TestCaseResponse> updateTestCase(@PathVariable Long requirementId,
+                                                           @PathVariable Long testCaseId,
+                                                           @Valid @RequestBody TestCaseRequest request,
+                                                           @AuthenticationPrincipal String email)
+    {
         TestCaseResponse response = testCaseService.updateTestCase(requirementId, testCaseId, request, email);
         return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/requirements/{requirementId}/test-cases/{testCaseId}")
+    public ResponseEntity<Void> deleteTestCase(@PathVariable Long requirementId,
+                                               @PathVariable Long testCaseId,
+                                               @AuthenticationPrincipal String email)
+    {
+        testCaseService.deleteTestCase(requirementId,testCaseId,email);
+        return ResponseEntity.noContent().build();
     }
 }
